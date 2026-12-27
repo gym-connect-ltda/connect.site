@@ -9,18 +9,7 @@
 .back:hover {
   text-decoration: underline;
 }
-.skip {
-  position: fixed;
-  top: -100px;
-  left: 20px;
-  z-index: 100;
-  background: var(--ink);
-  color: var(--lime);
-  padding: 12px 20px;
-}
-.skip:focus {
-  top: 12px;
-}
+
 .legal-hero {
   padding: 155px 0 48px;
   border-bottom: 1px solid var(--line);
@@ -136,7 +125,7 @@
 }
 .legal-layout section:target h2 span {
   background: var(--lime);
-  color: var(--ink);
+  color: #10150d;
   box-shadow: 0 0 0 5px var(--lime);
   border-radius: 2px;
 }
@@ -240,5 +229,25 @@
   }
   .legal-hero h1 {
     font-size: 36px;
+  }
+}
+
+.legal-layout article a {
+  overflow-wrap: anywhere;
+}
+.legal-hero h1 {
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #333;
+    --paper: white;
+    --bg: white;
+    --line: #ddd;
+  }
+  .legal-hero h1 span {
+    color: #285719;
   }
 }

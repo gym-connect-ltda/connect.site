@@ -2,13 +2,6 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      document.documentElement.classList.add("is-loading");
-      window.gymLoaderStarted = Date.now();
-      window.gymLoaderFallback = setTimeout(function () {
-        document.documentElement.classList.remove("is-loading");
-      }, 6500);
-    </script>
     <link rel="icon" type="image/webp" href="./assets/img/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GYM CONNECT — Sua academia conectada, do cadastro à catraca</title>
@@ -31,8 +24,28 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="./assets/img/login-gym.png" />
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/img/login-gym.webp"
+      media="(min-width: 601px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/img/login-gym-mobile.webp"
+      media="(max-width: 600px)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/preloader.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/home.css" />
+    <link rel="stylesheet" href="./assets/css/interactive.css" />
+    <script src="./assets/js/navigation.js" defer></script>
+    <script src="./assets/js/demo.js" defer></script>
+    <script src="./assets/js/testimonials.js" defer></script>
   </head>
   <body>
     <div
@@ -48,27 +61,12 @@
         </div>
         <span class="preloader-name">GYM <strong>CONNECT</strong></span>
         <div class="preloader-track"><span></span></div>
-        <span class="preloader-caption">Aguarde, carregando..</span>
+        <span class="preloader-caption">Aguarde, carregando…</span>
       </div>
     </div>
-    <!-- Checkpoint rail -->
-    <nav class="rail" aria-hidden="true">
-      <div class="rail-node active" data-label="hero" data-target="hero"></div>
-      <div class="rail-line"></div>
-      <div class="rail-node" data-label="dores" data-target="problem"></div>
-      <div class="rail-line"></div>
-      <div class="rail-node" data-label="módulos" data-target="features"></div>
-      <div class="rail-line"></div>
-      <div class="rail-node" data-label="acesso" data-target="access"></div>
-      <div class="rail-line"></div>
-      <div
-        class="rail-node"
-        data-label="benefícios"
-        data-target="benefits"
-      ></div>
-      <div class="rail-line"></div>
-      <div class="rail-node" data-label="contato" data-target="cta-final"></div>
-    </nav>
+    <!-- Inicializa a apresentação antes do conteúdo; sem JS, ela fica oculta. -->
+    <script src="./assets/js/preloader.js"></script>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
     <!-- Botão flutuante WhatsApp -->
     <a
@@ -78,7 +76,12 @@
       rel="noopener noreferrer"
       aria-label="Fale conosco pelo WhatsApp"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
         <path
           d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967
         -.273-.099-.471-.148-.67.15-.197.297-.767.966-.94
@@ -115,33 +118,41 @@
       <div class="wrap nav-inner">
         <a href="#hero" class="logo"
           ><span class="logo-mark"
-            ><img src="assets/img/logo.webp" alt="GYM CONNECT" /></span
+            ><img
+              src="assets/img/logo.webp"
+              alt=""
+              width="1128"
+              height="878" /></span
           ><span class="logo-text">GYM CONNECT</span></a
         >
-        <div class="nav-links">
+        <nav class="nav-links" aria-label="Navegação principal">
           <a href="#hero">Home</a>
           <a href="#features">Funcionalidades</a>
           <a href="#partnership">Parcerias</a>
           <a href="#access">Controle de acesso</a>
           <a href="#benefits">Benefícios</a>
-        </div>
-        <!-- <div class="nav-cta">
-          <a href="" class="nav-link-plain"
-            >Entrar</a
-          >
-          <span class="nav-cta-sep">|</span>
-          <a href="" class="nav-link-accent"
-            >Criar uma conta</a
-          >
-        </div> -->
-        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+          <a href="#proof">Depoimentos</a>
+        </nav>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
     </header>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <button class="mobile-close" id="mobileClose" aria-label="Fechar menu">
+    <dialog class="mobile-menu" id="mobileMenu" aria-label="Menu de navegação">
+      <button
+        class="mobile-close"
+        id="mobileClose"
+        type="button"
+        aria-label="Fechar menu"
+      >
         ×
       </button>
       <a href="#hero">Home</a>
@@ -149,15 +160,18 @@
       <a href="#partnership">Parcerias</a>
       <a href="#access">Controle de acesso</a>
       <a href="#benefits">Benefícios</a>
+      <a href="#proof">Depoimentos</a>
       <div class="mobile-auth">
-        <a href="#" class="nav-link-plain">Entrar</a>
+        <a href="https://app.gymconect.com.br/login" class="nav-link-plain"
+          >Entrar</a
+        >
         <a href="https://app.gymconect.com.br/login" class="btn btn-primary"
           >Criar uma conta</a
         >
       </div>
-    </div>
+    </dialog>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <!-- HERO -->
       <section class="hero" id="hero">
         <div class="wrap hero-inner">
@@ -171,9 +185,19 @@
               pagamentos e fortalecendo a sua conexão com os seus clientes.
             </p>
             <div class="hero-ctas">
-              <button type="button" class="btn btn-primary js-open-demo-modal">
+              <a
+                href="https://wa.me/5547991377833?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20GYM%20CONNECT."
+                class="btn btn-primary js-open-demo-modal"
+              >
                 Agende uma demonstração
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <path
                     d="M3 8h10M9 4l4 4-4 4"
                     stroke="currentColor"
@@ -182,7 +206,7 @@
                     stroke-linejoin="round"
                   />
                 </svg>
-              </button>
+              </a>
               <a href="#features" class="btn btn-ghost">Conheça a plataforma</a>
             </div>
           </div>
@@ -305,14 +329,6 @@
           </div>
         </div>
       </section>
-
-      <!-- <div class="bridge wrap reveal">
-        <p>
-          A GYM CONNECT existe para resolver isso:
-          <span class="lime">um único sistema</span> conectando pessoas, gestão,
-          pagamentos e acesso.
-        </p>
-      </div> -->
 
       <!-- FUNCIONALIDADES -->
       <section class="section" id="features">
@@ -495,6 +511,46 @@
         </div>
       </section>
 
+      <!-- CTA FINAL -->
+      <section
+        class="section"
+        id="cta-final"
+        aria-label="Agende uma demonstração"
+      >
+        <div class="final-cta final-cta-banner">
+          <img
+            class="final-cta-image"
+            src="./assets/img/gym-connect-banner.webp"
+            alt="Comece agora. Comece a transformar a gestão da sua academia. Agende uma demonstração e veja como a GYM CONNECT conecta alunos, financeiro e controle de acesso em uma única plataforma."
+            width="1958"
+            height="803"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="final-cta-copy">
+            <span class="eyebrow">Comece agora</span>
+            <h2>Comece a transformar a gestão da sua academia.</h2>
+            <p>
+              Agende uma demonstração e veja como a GYM CONNECT conecta alunos,
+              financeiro e controle de acesso em uma única plataforma.
+            </p>
+          </div>
+          <div class="final-cta-inner">
+            <div class="btns">
+              <a
+                href="https://wa.me/5547991377833?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20GYM%20CONNECT."
+                class="btn btn-lime js-open-demo-modal"
+              >
+                Agende uma demonstração
+              </a>
+              <a href="#features" class="btn btn-outline-dark"
+                >Quero conhecer o sistema</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- DETALHE: ALUNOS -->
       <section class="wrap">
         <div class="detail-row reveal">
@@ -510,7 +566,14 @@
             </p>
             <ul>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -523,7 +586,14 @@
                 Dados de contato, plano e status do cadastro
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -536,7 +606,14 @@
                 Documentos e arquivos reunidos por aluno
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -553,7 +630,7 @@
           <div class="detail-visual">
             <div class="panel">
               <div class="panel-head">
-                <span class="ptitle">Alunos · Unidade Centro</span
+                <span class="ptitle">Exemplo · Alunos da unidade Centro</span
                 ><span class="status ok">96% adimplência</span>
               </div>
               <div class="row-item">
@@ -597,7 +674,14 @@
             </p>
             <ul>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -610,7 +694,14 @@
                 Entradas e saídas por categoria e forma de pagamento
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -623,7 +714,14 @@
                 Consulta de mensalidades pagas, pendentes e atrasadas
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -640,16 +738,16 @@
           <div class="detail-visual">
             <div class="panel">
               <div class="panel-head">
-                <span class="ptitle">Fluxo de caixa · últimos 7 dias</span>
+                <span class="ptitle">Exemplo · Fluxo de caixa (7 dias)</span>
               </div>
               <div class="fin-graph">
-                <div class="bar" style="height: 45%"></div>
-                <div class="bar up" style="height: 70%"></div>
-                <div class="bar" style="height: 38%"></div>
-                <div class="bar up" style="height: 88%"></div>
-                <div class="bar up" style="height: 60%"></div>
-                <div class="bar" style="height: 50%"></div>
-                <div class="bar up" style="height: 95%"></div>
+                <div class="bar"></div>
+                <div class="bar up"></div>
+                <div class="bar"></div>
+                <div class="bar up"></div>
+                <div class="bar up"></div>
+                <div class="bar"></div>
+                <div class="bar up"></div>
               </div>
             </div>
           </div>
@@ -668,7 +766,14 @@
             </p>
             <ul>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -681,7 +786,14 @@
                 Indicadores por filial e visão consolidada conforme o acesso
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -694,7 +806,14 @@
                 Usuários com acesso a uma ou a todas as filiais
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
                   <circle cx="8" cy="8" r="7.5" stroke="#4FD227" />
                   <path
                     d="M5 8l2 2 4-4"
@@ -710,36 +829,12 @@
           </div>
           <div class="detail-visual">
             <div class="branch-map">
-              <div
-                class="branch-pin"
-                data-city="Centro"
-                style="top: 40%; left: 30%"
-              ></div>
-              <div
-                class="branch-pin"
-                data-city="Zona Sul"
-                style="top: 65%; left: 60%"
-              ></div>
-              <div
-                class="branch-pin"
-                data-city="Norte"
-                style="top: 25%; left: 70%"
-              ></div>
-              <div
-                class="branch-pin"
-                data-city="Zona Leste"
-                style="top: 50%; left: 84%"
-              ></div>
-              <div
-                class="branch-pin"
-                data-city="Zona Oeste"
-                style="top: 15%; left: 18%"
-              ></div>
-              <div
-                class="branch-pin"
-                data-city="Sudoeste"
-                style="top: 72%; left: 22%"
-              ></div>
+              <div class="branch-pin" data-city="Centro"></div>
+              <div class="branch-pin" data-city="Zona Sul"></div>
+              <div class="branch-pin" data-city="Norte"></div>
+              <div class="branch-pin" data-city="Zona Leste"></div>
+              <div class="branch-pin" data-city="Zona Oeste"></div>
+              <div class="branch-pin" data-city="Sudoeste"></div>
             </div>
           </div>
         </div>
@@ -752,11 +847,12 @@
           <div class="detail-visual">
             <img
               class="partnership-banner"
-              src="./assets/img/parceria-asaas.png"
+              src="./assets/img/parceria-asaas.webp"
               alt="GYM CONNECT e Asaas. Parceria estratégica. Gestão inteligente. Financeiro conectado."
-              width="1800"
-              height="760"
+              width="1383"
+              height="1137"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="detail-copy">
@@ -771,9 +867,12 @@
               tarefas manuais e ganha mais tempo para focar no que realmente
               importa: o crescimento do seu negócio.
             </p>
-            <button type="button" class="btn btn-ghost js-open-demo-modal">
+            <a
+              href="https://wa.me/5547991377833?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20GYM%20CONNECT."
+              class="btn btn-ghost js-open-demo-modal"
+            >
               Conheça a integração
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -783,6 +882,10 @@
         <img
           class="watermark"
           src="assets/img/logo.webp"
+          width="1128"
+          height="878"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
         />
@@ -806,7 +909,14 @@
               </p>
             </div>
             <div class="flow-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
                 <path
                   d="M4 12h16M14 6l6 6-6 6"
                   stroke="currentColor"
@@ -825,7 +935,14 @@
               </p>
             </div>
             <div class="flow-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
                 <path
                   d="M4 12h16M14 6l6 6-6 6"
                   stroke="currentColor"
@@ -844,7 +961,14 @@
               </p>
             </div>
             <div class="flow-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
                 <path
                   d="M4 12h16M14 6l6 6-6 6"
                   stroke="currentColor"
@@ -923,41 +1047,200 @@
         </div>
       </section>
 
-      <!-- PROVA SOCIAL -->
-      <!-- <section class="section proof" id="proof">
-    <div class="wrap">
-      <div class="section-head reveal" style="margin:0 auto 48px; text-align:center;">
-        <span class="eyebrow">Confiança</span>
-        <h2>Academias e redes que confiam na GYM CONNECT</h2>
-      </div>
-      <div class="proof-box reveal">
-        <h3>Espaço reservado para clientes e depoimentos</h3>
-        <p>Assim que tivermos cases, logos e depoimentos reais de academias parceiras, eles entram aqui.</p>
-      </div>
-    </div>
-  </section> -->
+      <!-- DEPOIMENTOS -->
+      <section
+        class="section testimonials"
+        id="proof"
+        aria-labelledby="testimonials-title"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Depoimentos</span>
+            <h2 id="testimonials-title">
+              A experiência de quem vive a gestão na prática.
+            </h2>
+          </div>
 
-      <!-- CTA FINAL -->
-      <section class="section" id="cta-final" style="padding-bottom: 120px">
-        <div class="final-cta final-cta-banner reveal">
-          <img
-            class="final-cta-image"
-            src="./assets/img/gym-connect-banner.png"
-            alt="Comece agora. Comece a transformar a gestão da sua academia. Agende uma demonstração e veja como a GYM CONNECT conecta alunos, financeiro e controle de acesso em uma única plataforma."
-            width="1959"
-            height="803"
-            loading="lazy"
-          />
-          <!-- <div class="final-cta-inner">
-            <div class="btns">
-              <button type="button" class="btn btn-lime js-open-demo-modal">
-                Agende uma demonstração
-              </button>
-              <a href="#" class="btn btn-outline-dark"
-                >Quero conhecer o sistema</a
-              >
-            </div>
-          </div> -->
+          <div
+            class="testimonials-track"
+            id="testimonialsTrack"
+            role="region"
+            tabindex="0"
+            aria-label="Carrossel de depoimentos. Use as setas do teclado ou deslize para navegar."
+          >
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Eu controlava tudo numa planilha que só eu entendia, e mesmo
+                  assim vivia perdendo mensalidade no meio do caminho. Depois
+                  que passei pro Gym Connect, cada aluno, cada pagamento e cada
+                  vencimento fica num lugar só. Hoje abro o aplicativo no
+                  celular e sei exatamente como a academia tá, sem depender de
+                  papel nem de memória.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Diego Fontoura</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Minha maior dor era cobrar aluno atrasado pelo WhatsApp, um
+                  por um, toda semana. Era constrangedor e tomava um tempo
+                  absurdo. No Gym Connect a cobrança e os vencimentos ficam
+                  organizados e eu vejo quem tá em dia em segundos.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Camila Duarte</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Testei um sistema famoso antes e desisti: era tanta função que
+                  eu não usava que a recepção se perdia. O Gym Connect tem só o
+                  que a gente realmente precisa no dia a dia, e é fácil de
+                  mexer. Minha equipe aprendeu rapidinho, sem treinamento
+                  complicado.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Fernanda Lins</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Minha academia funciona 24 horas e eu não consigo estar nela
+                  24 horas. Com o aplicativo do Gym Connect eu acompanho
+                  acessos, pagamentos e o financeiro de casa, da rua, de onde eu
+                  estiver. É como se a academia tivesse vindo morar no meu
+                  bolso.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Thiago Moraes</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Sou de cidade pequena e sempre achei que sistema bom era coisa
+                  de academia grande da capital. A implantação do Gym Connect
+                  foi acompanhada do começo ao fim, e quando tenho dúvida o
+                  suporte responde de verdade, sem robô enrolando. Pra academia
+                  do interior, isso vale ouro.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>André Castilhos</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  A gente tem 5 unidades e pagava uma fortuna no sistema antigo,
+                  que ainda travava direto na recepção. Migrar pro Gym Connect
+                  cortou bem esse custo e unificou tudo: aluno, financeiro e
+                  catraca das 5 unidades num sistema só.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Rodrigo Vasques</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Minha recepção passava o dia conferindo pagamento em extrato e
+                  anotando em caderno. Com os pagamentos organizados no Gym
+                  Connect, esse trabalho praticamente sumiu. A recepcionista
+                  voltou a fazer o que importa: receber bem quem entra pela
+                  porta.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Eduardo Silveira</strong>
+              </figcaption>
+            </figure>
+            <figure class="testimonial-card">
+              <div class="testimonial-card-top" aria-hidden="true">
+                <span class="testimonial-quote-mark">“</span>
+              </div>
+              <blockquote>
+                <p>
+                  Antes, quando a mensalidade da aluna vencia, ninguém percebia
+                  e ela simplesmente sumia. Agora eu vejo os vencimentos
+                  chegando e consigo agir antes. Recuperei alunas que eu
+                  perderia sem nem saber o motivo. Só isso já pagou o sistema.
+                </p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>Beatriz Camargo</strong>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div
+            class="testimonials-controls"
+            aria-label="Controles do carrossel"
+          >
+            <button
+              type="button"
+              class="testimonial-arrow"
+              data-testimonial-prev
+              aria-controls="testimonialsTrack"
+              aria-label="Depoimento anterior"
+            >
+              ←
+            </button>
+            <div
+              class="testimonials-dots"
+              role="group"
+              aria-label="Posições do carrossel"
+            ></div>
+            <button
+              type="button"
+              class="testimonial-arrow"
+              data-testimonial-next
+              aria-controls="testimonialsTrack"
+              aria-label="Próximo depoimento"
+            >
+              →
+            </button>
+            <button
+              type="button"
+              class="testimonial-play"
+              data-testimonial-play
+              aria-controls="testimonialsTrack"
+            >
+              Reproduzir
+            </button>
+          </div>
         </div>
       </section>
     </main>
@@ -968,13 +1251,17 @@
           <div class="foot-brand">
             <a href="#hero" class="logo"
               ><span class="logo-mark"
-                ><img src="assets/img/logo.webp" alt="GYM CONNECT" /></span
+                ><img
+                  src="assets/img/logo.webp"
+                  alt=""
+                  width="1128"
+                  height="878" /></span
               ><span class="logo-text">GYM CONNECT</span></a
             >
             <p>Software de gestão para academias e negócios fitness.</p>
           </div>
           <div class="foot-col">
-            <h5>Plataforma</h5>
+            <h2>Plataforma</h2>
             <ul>
               <li><a href="#features">Gestão de alunos</a></li>
               <li><a href="#features">Financeiro</a></li>
@@ -983,7 +1270,7 @@
             </ul>
           </div>
           <div class="foot-col">
-            <h5>Empresa</h5>
+            <h2>Empresa</h2>
             <ul>
               <li><a href="#benefits">Benefícios</a></li>
               <li><a href="#partnership">Parceria com o Asaas</a></li>
@@ -992,13 +1279,13 @@
             </ul>
           </div>
           <div class="foot-col">
-            <h5>Contato</h5>
+            <h2>Contato</h2>
             <ul>
               <li>
                 <a href="mailto:gymconnectltda@gmail.com"
                   >gymconnectltda@gmail.com</a
                 >
-                <a href="">(47) 9 9137-7833</a>
+                <a href="tel:+5547991377833">(47) 9 9137-7833</a>
               </li>
               <li><a href="#cta-final">Fale com a gente</a></li>
             </ul>
@@ -1011,16 +1298,13 @@
       </div>
     </footer>
 
-    <script src="./assets/js/script.js"></script>
-
     <!-- Modal: Agendar demonstração -->
-    <div class="modal-overlay" id="demoModalOverlay">
-      <div
-        class="modal-box"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="demoModalTitle"
-      >
+    <dialog
+      class="modal-overlay"
+      id="demoModalOverlay"
+      aria-labelledby="demoModalTitle"
+    >
+      <div class="modal-box">
         <button
           type="button"
           class="modal-close"
@@ -1032,8 +1316,8 @@
         <span class="eyebrow">Agende sua demonstração</span>
         <h3 id="demoModalTitle">Vamos falar sobre a sua academia</h3>
         <p class="modal-sub">
-          Preencha seus dados abaixo e nossa equipe entra em contato pelo
-          WhatsApp para agendar sua demonstração.
+          Preencha seus dados para abrir uma conversa com nossa equipe no
+          WhatsApp e enviar o pedido de demonstração.
         </p>
 
         <form id="demoForm" class="modal-form">
@@ -1045,6 +1329,7 @@
               name="nome"
               placeholder="Seu nome completo"
               autocomplete="name"
+              maxlength="120"
               required
             />
           </div>
@@ -1056,6 +1341,7 @@
               name="academia"
               placeholder="Nome da sua academia"
               autocomplete="organization"
+              maxlength="120"
               required
             />
           </div>
@@ -1067,12 +1353,21 @@
               name="whatsapp"
               placeholder="(00) 00000-0000"
               autocomplete="tel"
+              inputmode="tel"
+              maxlength="19"
               required
             />
           </div>
           <button type="submit" class="btn btn-primary modal-submit">
-            Enviar
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            Abrir WhatsApp
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
               <path
                 d="M3 8h10M9 4l4 4-4 4"
                 stroke="currentColor"
@@ -1082,132 +1377,12 @@
               />
             </svg>
           </button>
-        </form>
-
-        <div class="modal-success" id="demoSuccess" hidden>
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-            <circle
-              cx="12"
-              cy="12"
-              r="11"
-              stroke="#4FD227"
-              stroke-width="1.5"
-            />
-            <path
-              d="M7 12l3 3 7-7"
-              stroke="#4FD227"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <h4>Recebemos seus dados!</h4>
-          <p>
-            Nossa equipe vai chamar você no WhatsApp em breve para agendar a
-            demonstração.
+          <p class="modal-note">
+            Você confirma o envio da mensagem no WhatsApp. Consulte nossa
+            <a href="./politica.html">política de privacidade</a>.
           </p>
-        </div>
+        </form>
       </div>
-    </div>
-
-    <script>
-      (function () {
-        var triggers = document.querySelectorAll(".js-open-demo-modal");
-        var overlay = document.getElementById("demoModalOverlay");
-        var closeBtn = document.getElementById("demoModalClose");
-        var form = document.getElementById("demoForm");
-        var successBox = document.getElementById("demoSuccess");
-        if (!overlay) return;
-
-        function openModal(e) {
-          if (e) e.preventDefault();
-          overlay.classList.add("open");
-          document.body.classList.add("modal-open");
-          form.hidden = false;
-          successBox.hidden = true;
-          var firstInput = document.getElementById("demoName");
-          setTimeout(function () {
-            if (firstInput) firstInput.focus();
-          }, 250);
-        }
-
-        function closeModal() {
-          overlay.classList.remove("open");
-          document.body.classList.remove("modal-open");
-        }
-
-        triggers.forEach(function (t) {
-          t.addEventListener("click", openModal);
-        });
-        closeBtn.addEventListener("click", closeModal);
-        overlay.addEventListener("click", function (e) {
-          if (e.target === overlay) closeModal();
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && overlay.classList.contains("open"))
-            closeModal();
-        });
-
-        // Máscara do WhatsApp: (00) 00000-0000 (celular) ou (00) 0000-0000 (fixo)
-        var whatsInput = document.getElementById("demoWhats");
-        if (whatsInput) {
-          whatsInput.addEventListener("input", function () {
-            var digits = whatsInput.value.replace(/\D/g, "").slice(0, 11);
-            var out = digits;
-            if (digits.length > 0) out = "(" + digits.substring(0, 2);
-            if (digits.length >= 3)
-              out += ") " + digits.substring(2, digits.length <= 10 ? 6 : 7);
-            if (digits.length > 6 && digits.length <= 10)
-              out += "-" + digits.substring(6, 10);
-            if (digits.length > 7 && digits.length > 10)
-              out += "-" + digits.substring(7, 11);
-            whatsInput.value = out;
-          });
-        }
-
-        var closeTimer = null;
-
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-
-          const nome = document.getElementById("demoName").value.trim();
-          const academia = document.getElementById("demoAcademia").value.trim();
-          const whatsapp = document.getElementById("demoWhats").value.trim();
-
-          // Número comercial da GYM CONNECT
-          const telefoneEmpresa = "5547991377833";
-
-          // Validação do telefone
-          const telefoneLimpo = whatsapp.replace(/\D/g, "");
-
-          if (!/^\d{10,11}$/.test(telefoneLimpo)) {
-            alert("Informe um número de WhatsApp válido com DDD.");
-            return;
-          }
-
-          // Montagem da mensagem
-          const mensagem = `Olá! Gostaria de agendar uma demonstração da GYM CONNECT.
-
-          *Nome:* ${nome}
-          *Academia:* ${academia}
-          *WhatsApp:* ${whatsapp}
-
-          Aguardo o contato da equipe!`;
-
-          // Redirecionamento para o WhatsApp
-          const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
-
-          window.location.href = url;
-        });
-
-        // Se o usuário fechar manualmente enquanto a mensagem de sucesso ainda está visível, cancela o fechamento automático
-        closeBtn.addEventListener("click", function () {
-          if (closeTimer) clearTimeout(closeTimer);
-        });
-        overlay.addEventListener("click", function (e) {
-          if (e.target === overlay && closeTimer) clearTimeout(closeTimer);
-        });
-      })();
-    </script>
+    </dialog>
   </body>
 </html>

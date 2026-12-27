@@ -1,0 +1,423 @@
+/* ---------- Modal: Agendar demonstração ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 33, 12, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+.modal-box {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 36px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 40px 90px -30px rgba(18, 33, 12, 0.4);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.modal-box h3 {
+  font-size: 1.4rem;
+  margin: 14px 0 8px;
+  line-height: 1.22;
+  font-family: var(--disp);
+}
+.modal-sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 24px;
+}
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-form[hidden] {
+  display: none;
+}
+.modal-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modal-form label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.modal-form input {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+  width: 100%;
+}
+.modal-form input:focus {
+  outline: none;
+  border-color: var(--lime-dim);
+  background: var(--paper);
+}
+.modal-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 26px 20px;
+    border-radius: 16px;
+  }
+}
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+.modal-box {
+  border: 1px solid var(--line);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+.modal-form input::placeholder {
+  color: #858585;
+}
+/* Botão flutuante WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 15px 22px;
+  border-radius: 50px;
+  background: #25d366;
+  color: #ffffff;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+  transition: all 0.25s ease;
+}
+
+.whatsapp-float svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.whatsapp-float:hover {
+  background: #1ebe5d;
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+  }
+
+  .whatsapp-float span {
+    display: none;
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ---------- Depoimentos / carrossel ---------- */
+.testimonials {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(109, 232, 56, 0.065),
+      transparent 60%
+    ),
+    var(--bg);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.testimonials .section-head {
+  max-width: 680px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+.testimonials .section-head h2 {
+  margin-top: 14px;
+}
+.testimonials .section-head p {
+  margin-top: 14px;
+}
+.testimonials-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 4px 0 14px;
+}
+.testimonials-ready .testimonials-track {
+  scrollbar-width: none;
+}
+.testimonials-ready .testimonials-track::-webkit-scrollbar {
+  display: none;
+}
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 32px);
+  background: linear-gradient(145deg, #181b16 0%, #111 45%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-snap-align: start;
+  transition: border-color 0.25s ease;
+}
+.testimonial-card:hover {
+  border-color: rgba(109, 232, 56, 0.48);
+}
+.testimonial-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.testimonial-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 4.5rem;
+  color: var(--lime);
+  line-height: 0.85;
+  height: 40px;
+}
+.testimonial-example {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-family: var(--mono);
+}
+.testimonial-card blockquote {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  flex: 1;
+  margin: 0 0 30px;
+  overflow-wrap: anywhere;
+}
+/* A assinatura do depoimento exibe somente o nome da academia. */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.testimonial-author::before {
+  content: "";
+  flex: 0 0 3px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--lime);
+}
+.testimonial-author strong {
+  min-width: 0;
+  font-family: var(--disp);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.testimonials-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+.testimonials-ready .testimonials-controls {
+  display: flex;
+}
+.testimonial-arrow,
+.testimonial-play {
+  display: inline-grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.testimonial-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+}
+.testimonial-play {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  font-size: 0.78rem;
+}
+.testimonial-play[hidden] {
+  display: none;
+}
+.testimonial-arrow:hover:not(:disabled),
+.testimonial-play:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #090909;
+}
+.testimonial-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.testimonials-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.testimonial-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.testimonial-dot::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: #626262;
+  transition:
+    width 0.2s ease,
+    background 0.2s ease;
+}
+.testimonial-dot[aria-current="true"]::after {
+  width: 24px;
+  background: var(--lime);
+}
+.testimonials button:focus-visible,
+.testimonials-track:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+@media (max-width: 920px) {
+  .testimonials-track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+    gap: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .testimonials-track {
+    grid-auto-columns: 100%;
+  }
+  .testimonials .section-head {
+    margin-bottom: 30px;
+  }
+  .testimonials-controls {
+    gap: 8px;
+  }
+  .testimonial-dot {
+    width: 24px;
+  }
+}
+
+
+/* Conteúdo visível por padrão; sem JS o carrossel continua rolável. */
+.modal-overlay {
+  border: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  background: rgba(0,0,0,.7); color: var(--ink);
+}
+.modal-overlay:not([open]) { display: none; }
+.modal-overlay[open] { display: flex; opacity: 1; visibility: visible; pointer-events: auto; }
+.modal-overlay[open] .modal-box { transform: none; }
+.modal-overlay::backdrop { background: transparent; }
+.modal-close { width: 44px; height: 44px; }
+.modal-form input { font-size: 1rem; }
+.modal-form input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.modal-box .eyebrow { padding-right: 42px; }
+.modal-note { color: var(--muted); font-size: .8rem; }
+.modal-note a { color: var(--lime); text-decoration: underline; }
+.testimonials-dots { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.whatsapp-float {
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  background: #13783b; color: white;
+}
+.whatsapp-float:hover { background: #106933; }
+@media(max-width: 768px) { .whatsapp-float { bottom: max(14px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); } }
